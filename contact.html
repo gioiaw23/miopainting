@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.className+=' js';</script>
+<title>Contact &amp; Location · Mio Painting, Chestnut Hill, MA</title>
+<meta name="description" content="Visit Mio Painting at 199 Boylston St, Chestnut Hill, MA. Call 781-417-0358 or send us a message. A cozy walk-in DIY art studio for all ages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF9F4; --ivory:#FFFDF9; --oatmeal:#F5F1EB; --beige:#EDE4DA;
+    --blush:#F6D6D8; --peach:#F9DCC4; --butter:#F7E7A8; --sage:#CFE3D2;
+    --mint:#D8EFE5; --powder:#D8E8F6; --lavender:#E6DDF5; --lilac:#D7CCE8;
+    --accent:#8FBF9F; --accent-soft:#CFE3D2;
+    --charcoal:#4B4B4B; --warmgray:#6F6B66; --taupe:#8B837A;
+    --radius:26px; --radius-sm:16px;
+    --shadow:0 18px 40px -22px rgba(120,105,90,.45);
+    --shadow-soft:0 10px 30px -18px rgba(120,105,90,.4);
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--cream); color:var(--charcoal); font-family:'Inter','Nunito',sans-serif; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Nunito','DM Sans',sans-serif; color:var(--charcoal); line-height:1.15; margin:0 0 .4em;}
+  h1{font-size:clamp(2.4rem,5.5vw,3.6rem); font-weight:800; letter-spacing:-.5px;}
+  h2{font-size:clamp(1.8rem,3.4vw,2.5rem); font-weight:800; letter-spacing:-.4px;}
+  h3{font-size:1.2rem; font-weight:700;}
+  a{color:inherit; text-decoration:none;}
+  p{margin:0 0 1rem;}
+  .script{font-family:'Caveat',cursive; color:var(--accent); font-weight:700;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  section{position:relative;}
+  .btn{display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700; font-size:1rem; padding:.85rem 1.7rem; border-radius:999px; border:none; transition:.25s ease;}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:var(--shadow-soft);}
+  .btn-primary:hover{background:#7aad8c; transform:translateY(-2px);}
+  .btn-ghost{background:#fff; color:var(--charcoal); box-shadow:var(--shadow-soft);}
+  .btn-ghost:hover{transform:translateY(-2px); background:var(--ivory);}
+  .btn-outline{background:transparent; color:var(--accent); border:2px solid var(--accent);}
+  .btn-outline:hover{background:var(--accent); color:#fff;}
+  .announce{background:var(--sage); color:#3d5a48; text-align:center; font-size:.9rem; font-weight:600; padding:.55rem 1rem; letter-spacing:.2px;}
+  header.site{position:sticky; top:0; z-index:60; background:rgba(255,253,249,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--beige);}
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:14px 24px; max-width:var(--maxw); margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:.7rem;}
+  .brand img{height:52px; width:auto; border-radius:12px;}
+  .brand .name{font-family:'Nunito'; font-weight:800; font-size:1.25rem; letter-spacing:-.3px;}
+  .navlinks{display:flex; align-items:center; gap:1.6rem; list-style:none; margin:0; padding:0;}
+  .navlinks a{font-weight:600; font-size:.98rem; color:var(--warmgray); position:relative; padding:.2rem 0;}
+  .navlinks a::after{content:""; position:absolute; left:0; bottom:-4px; height:2px; width:0; background:var(--accent); border-radius:2px; transition:.25s;}
+  .navlinks a:hover{color:var(--charcoal);}
+  .navlinks a:hover::after{width:100%;}
+  .navlinks a.active{color:var(--charcoal);}
+  .navlinks a.active::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:.9rem;}
+  .icon-link{color:var(--warmgray); display:flex; align-items:center; gap:.3rem; font-weight:600; font-size:.92rem; cursor:pointer; background:none; border:none; font-family:inherit;}
+  .icon-link:hover{color:var(--accent);}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-toggle span{display:block; width:24px; height:2.4px; background:var(--charcoal); margin:5px 0; border-radius:2px; transition:.3s;}
+  .blob{position:absolute; border-radius:50%; filter:blur(6px); opacity:.5; z-index:0; pointer-events:none;}
+  .page-hero{padding:56px 0 20px; text-align:center; position:relative; overflow:hidden;}
+  .page-hero .kicker{font-family:'Caveat'; font-size:1.6rem; color:var(--accent); font-weight:700;}
+  .page-hero p{color:var(--warmgray); max-width:52ch; margin:0 auto;}
+  .contact{padding:44px 0 40px;}
+  .c-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:start;}
+  .panel{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow-soft); padding:34px 32px;}
+  .panel h2{margin-bottom:.2rem;}
+  .panel .sub{color:var(--warmgray); margin-bottom:1.4rem;}
+  .field{margin-bottom:16px;}
+  label{display:block; font-family:'Nunito'; font-weight:700; font-size:.9rem; margin-bottom:.35rem; color:var(--charcoal);}
+  input,textarea,select{width:100%; border:2px solid var(--beige); border-radius:14px; padding:.8rem 1rem; font-size:1rem; font-family:inherit; background:var(--ivory); color:var(--charcoal); transition:.2s;}
+  input:focus,textarea:focus,select:focus{outline:none; border-color:var(--accent); background:#fff;}
+  textarea{resize:vertical; min-height:120px;}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .btn.full{width:100%; justify-content:center; margin-top:6px;}
+  .info .item{display:flex; gap:14px; align-items:flex-start; margin-bottom:20px;}
+  .info .ic{width:44px; height:44px; flex:none; border-radius:14px; background:var(--mint); display:flex; align-items:center; justify-content:center; font-size:1.2rem;}
+  .info .item b{font-family:'Nunito'; display:block;}
+  .info .item span, .info .item a{color:var(--warmgray); font-size:.95rem;}
+  .info .item a:hover{color:var(--accent);}
+  .hours{background:var(--cream); border-radius:16px; padding:16px 18px; margin-top:8px;}
+  .hours div{display:flex; justify-content:space-between; padding:.3rem 0; font-size:.94rem; border-bottom:1px dashed var(--beige);}
+  .hours div:last-child{border-bottom:none;}
+  .socials{display:flex; gap:.7rem; margin-top:18px;}
+  .socials a{width:42px; height:42px; border-radius:50%; background:var(--oatmeal); display:flex; align-items:center; justify-content:center; transition:.25s;}
+  .socials a:hover{transform:translateY(-3px); background:var(--sage);}
+  .socials svg{width:19px; height:19px; fill:var(--charcoal);}
+  .book{padding:0 0 40px;}
+  .book-box{background:linear-gradient(135deg,var(--peach),var(--blush)); border-radius:40px; padding:56px 44px; position:relative; overflow:hidden;}
+  .book-inner{position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center;}
+  .book-box h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
+  .book-box p{color:#6b5a52;}
+  .book .panel{background:rgba(255,255,255,.92);}
+  .book-blob{position:absolute; border-radius:50%; opacity:.5;}
+  .findus{padding:0 0 90px;}
+  .map-card{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-soft); position:relative;}
+  .map-card iframe{width:100%; height:360px; border:0; display:block;}
+  footer.site{background:var(--oatmeal); padding:64px 0 28px; color:var(--warmgray);}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px;}
+  footer h4{font-family:'Nunito'; color:var(--charcoal); font-size:1rem; margin-bottom:1rem;}
+  footer ul{list-style:none; margin:0; padding:0; display:grid; gap:.55rem;}
+  footer a:hover{color:var(--accent);}
+  .foot-brand img{height:56px; border-radius:12px; margin-bottom:.8rem;}
+  .foot-brand .socials a{background:#fff; box-shadow:var(--shadow-soft); width:40px; height:40px;}
+  .foot-bottom{border-top:1px solid var(--beige); margin-top:40px; padding-top:22px; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.85rem;}
+  #toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(30px); background:var(--charcoal); color:#fff; padding:.85rem 1.5rem; border-radius:999px; font-weight:600; font-size:.95rem; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.3s; z-index:200;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  @media(max-width:980px){
+    .c-grid,.book-inner{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .navlinks,.icon-link.hide-m{display:none;}
+    .menu-toggle{display:block;}
+    .navlinks.open{display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; background:var(--ivory); padding:20px 24px; gap:1rem; border-bottom:1px solid var(--beige);}
+  }
+  @media(max-width:560px){ .row{grid-template-columns:1fr;} .foot-grid{grid-template-columns:1fr;} .book-box,.panel{padding:30px 22px;} }
+
+  /* ===== Motion & interaction layer ===== */
+  :root{--ease-out:cubic-bezier(.16,1,.3,1);}
+  html.js .reveal{opacity:0;}
+  html.js .reveal.in{animation:riseIn .75s var(--ease-out) both;}
+  @media (prefers-reduced-motion: no-preference){
+    .hero .eyebrow,.hero h1,.hero p.lead,.hero .hero-cta,.hero .hero-badges,
+    .page-hero .kicker,.page-hero h1,.page-hero p,
+    .phero .pinfo>*,.phero .gallery-main,.phero .thumbs{animation:riseIn .8s var(--ease-out) both;}
+    .hero .eyebrow{animation-delay:.04s}.hero h1{animation-delay:.12s}.hero p.lead{animation-delay:.22s}.hero .hero-cta{animation-delay:.3s}.hero .hero-badges{animation-delay:.38s}
+    .page-hero .kicker{animation-delay:.04s}.page-hero h1{animation-delay:.12s}.page-hero p{animation-delay:.2s}
+    .hero-media{animation:popIn .9s var(--ease-out) both; animation-delay:.16s}
+    .blob{animation:float 18s ease-in-out infinite;}
+    .blob:nth-of-type(2){animation-duration:22s; animation-direction:reverse;}
+  }
+  @keyframes riseIn{from{opacity:0; transform:translateY(24px)}to{opacity:1; transform:none}}
+  @keyframes popIn{from{opacity:0; transform:scale(.93) rotate(-2deg)}to{opacity:1; transform:none}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important;}
+    html.js .reveal{opacity:1!important;}
+  }
+  header.site{transition:background .3s, box-shadow .3s;}
+  header.site .nav{transition:padding .3s var(--ease-out);}
+  header.site .brand img{transition:height .3s var(--ease-out);}
+  header.site.scrolled{background:rgba(255,253,249,.95); box-shadow:0 10px 30px -20px rgba(120,105,90,.6);}
+  header.site.scrolled .nav{padding-top:9px; padding-bottom:9px;}
+  header.site.scrolled .brand img{height:44px;}
+  .btn{will-change:transform;}
+  .btn:active{transform:scale(.96);}
+  .btn-primary:active,.btn-ghost:active,.btn-outline:active{transform:translateY(0) scale(.96);}
+  a:focus-visible,button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:12px;}
+  .col-card::after{content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(60,50,45,.28),transparent 55%); opacity:0; transition:opacity .35s;}
+  .col-card:hover::after{opacity:1;}
+  .col-card .label{transform:translateY(6px); transition:transform .35s var(--ease-out);}
+  .col-card:hover .label{transform:translateY(0);}
+  .masonry img{cursor:zoom-in; transition:transform .5s var(--ease-out), box-shadow .35s, filter .35s;}
+  .masonry img:hover{transform:translateY(-6px) scale(1.02); box-shadow:var(--shadow); filter:saturate(1.06);}
+  .navlinks.open{animation:menuDrop .3s var(--ease-out) both;}
+  @keyframes menuDrop{from{opacity:0; transform:translateY(-10px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: no-preference){.pop{animation:popCard .45s var(--ease-out) both;}}
+  @keyframes popCard{from{opacity:.35; transform:scale(.95)}to{opacity:1; transform:none}}
+  #progress{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--accent),var(--blush)); z-index:100;}
+  #toTop{position:fixed; right:22px; bottom:22px; width:48px; height:48px; border-radius:50%; border:none; background:var(--accent); box-shadow:var(--shadow); cursor:pointer; display:grid; place-items:center; opacity:0; transform:translateY(16px) scale(.9); pointer-events:none; transition:.3s var(--ease-out); z-index:120;}
+  #toTop.show{opacity:1; transform:none; pointer-events:auto;}
+  #toTop:hover{background:#7aad8c; transform:translateY(-3px);}
+  #toTop svg{width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;}
+  #lightbox{position:fixed; inset:0; background:rgba(45,38,34,.82); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .3s; z-index:300;}
+  #lightbox.show{opacity:1; pointer-events:auto;}
+  #lightbox img{max-width:92vw; max-height:88vh; border-radius:18px; box-shadow:0 30px 80px -20px rgba(0,0,0,.6); transform:scale(.94); transition:transform .35s var(--ease-out);}
+  #lightbox.show img{transform:none;}
+  #lightbox .close{position:absolute; top:18px; right:22px; width:44px; height:44px; border-radius:50%; border:none; background:rgba(255,255,255,.92); font-size:1.5rem; line-height:1; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="announce">✨ Free shipping on all orders over $49 · Walk-ins welcome in Chestnut Hill, MA</div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img src="https://miopainting.com/cdn/shop/files/Mio_painting_sign.jpg" alt="Mio Painting">
+      <span class="name">Mio Painting</span>
+    </a>
+    <nav>
+      <ul class="navlinks" id="navlinks">
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="party-packages.html">Book a Party</a></li>
+        <li><a href="workshop.html">Workshop</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-link hide-m" href="https://miopainting.com/account/login">Log in</a>
+      <button class="icon-link" onclick="showToast('Your cart is empty, start creating! 🎨')" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L22 6H6"/></svg>
+        Cart
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="blob" style="background:var(--powder); width:220px; height:220px; top:-30px; left:-30px;"></div>
+  <div class="blob" style="background:var(--lavender); width:180px; height:180px; top:0; right:5%;"></div>
+  <div class="wrap" style="position:relative; z-index:2;">
+    <span class="kicker">we'd love to see you</span>
+    <h1>Come say hello</h1>
+    <p>Find us in Chestnut Hill. Questions about a project, a party, or the workshop? Send a note, give us a call, or just stop by, our door and our paint jars are always open.</p>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap c-grid">
+    <div class="panel" id="form">
+      <h2>Send us a message</h2>
+      <p class="sub">We usually reply within a day or two 🌸</p>
+      <form onsubmit="event.preventDefault(); this.reset(); showToast('Thanks! Your message is on its way 💌');">
+        <div class="row">
+          <div class="field"><label for="fn">Name</label><input id="fn" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="em">Email</label><input id="em" type="email" placeholder="you@email.com" required></div>
+        </div>
+        <div class="field"><label for="sub">What's it about?</label>
+          <select id="sub">
+            <option>A general question</option>
+            <option>Booking a birthday party</option>
+            <option>Pouring Art Workshop</option>
+            <option>An order or product</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">Message</label><textarea id="msg" placeholder="Tell us a little about what you have in mind…" required></textarea></div>
+        <button class="btn btn-primary full" type="submit">Send message</button>
+      </form>
+    </div>
+
+    <div class="panel info">
+      <h2>Chestnut Hill studio</h2>
+      <p class="sub">A cozy walk-in atelier for makers of all ages.</p>
+      <div class="item">
+        <div class="ic">📍</div>
+        <div><b>Address</b><a href="https://maps.google.com/?q=199+Boylston+St,+Chestnut+Hill,+MA+02467" target="_blank" rel="noopener">199 Boylston St, Chestnut Hill, MA 02467</a></div>
+      </div>
+      <div class="item">
+        <div class="ic">📞</div>
+        <div><b>Phone</b><a href="tel:+17814170358">781-417-0358</a></div>
+      </div>
+      <div class="item">
+        <div class="ic">✉️</div>
+        <div><b>Email</b><a href="mailto:mio.painting.pyz@gmail.com">mio.painting.pyz@gmail.com</a></div>
+      </div>
+      <b style="font-family:'Nunito'; display:block; margin:6px 0 4px;">Studio hours</b>
+      <div class="hours">
+        <div><span>Monday to Saturday</span><span>10:00 am to 8:00 pm</span></div>
+        <div><span>Sunday</span><span>11:00 am to 7:00 pm</span></div>
+      </div>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=100087846775140" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://www.instagram.com/miopaintingstore" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.5.4 1.1.4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.5.2-1.1.4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4a3.7 3.7 0 0 1-1.4-.9 3.7 3.7 0 0 1-.9-1.4c-.2-.5-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.5-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1a3.5 3.5 0 0 0-.8-1.3 3.5 3.5 0 0 0-1.3-.8c-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.2a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a>
+        <a href="https://www.tiktok.com/@miopinting" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 5.8c-.9-1-1.4-2.3-1.4-3.8h-3v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 0 0-.8-.1 5.6 5.6 0 1 0 5.6 5.6V8.7a7.2 7.2 0 0 0 4.2 1.3V7a4.3 4.3 0 0 1-2.8-1.2z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="findus">
+  <div class="wrap">
+    <div class="map-card">
+      <iframe title="Mio Painting on the map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=199%20Boylston%20St,%20Chestnut%20Hill,%20MA%2002467&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="book-box">
+      <div class="book-blob" style="background:var(--butter); width:200px; height:200px; top:-50px; right:-30px;"></div>
+      <div class="book-blob" style="background:var(--mint); width:150px; height:150px; bottom:-40px; left:8%;"></div>
+      <div class="book-inner">
+        <div>
+          <span class="script" style="font-size:1.7rem;">little moments, made by hand</span>
+          <h2>Book a birthday party</h2>
+          <p>Unique and affordable celebrations for kids and grown-ups alike, with twelve creative themes to choose from. Browse the packages, or tell us your date and group size and we'll help you plan it.</p>
+          <a class="btn btn-ghost" href="party-packages.html">See all party packages →</a>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:.6rem;">Request a party date</h3>
+          <form onsubmit="event.preventDefault(); this.reset(); showToast('Party request sent! We\'ll be in touch 🎉');">
+            <div class="row">
+              <div class="field"><label for="pn">Name</label><input id="pn" type="text" placeholder="Your name" required></div>
+              <div class="field"><label for="pe">Email</label><input id="pe" type="email" placeholder="you@email.com" required></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="pd">Preferred date</label><input id="pd" type="date"></div>
+              <div class="field"><label for="pg">Guests</label><input id="pg" type="number" min="1" placeholder="e.g. 10"></div>
+            </div>
+            <div class="field"><label for="pt">Party theme</label>
+              <select id="pt">
+                <option>Figure Coloring Party</option>
+                <option>Slime Party</option>
+                <option>Miniature Food Party</option>
+                <option>Little Mason Party</option>
+                <option>Mini Landscape Party</option>
+                <option>Pompom Art Party</option>
+                <option>Pouring Art Party</option>
+                <option>Decoden Art Party</option>
+                <option>Jewelry Designer Party</option>
+                <option>Message Bottle Party</option>
+                <option>Personalized Party</option>
+                <option>Small Group Party</option>
+              </select>
+            </div>
+            <button class="btn btn-primary full" type="submit">Send party request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="https://miopainting.com/cdn/shop/files/Mio_painting_sign.jpg" alt="Mio Painting">
+        <p style="max-width:34ch;">A cozy walk-in DIY art studio in Chestnut Hill, MA. Play, create, imagine, and take home a little handmade happiness.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=100087846775140" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="https://www.instagram.com/miopaintingstore" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.5.4 1.1.4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.5.2-1.1.4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4a3.7 3.7 0 0 1-1.4-.9 3.7 3.7 0 0 1-.9-1.4c-.2-.5-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.5-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1a3.5 3.5 0 0 0-.8-1.3 3.5 3.5 0 0 0-1.3-.8c-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.2a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a>
+          <a href="https://www.tiktok.com/@miopinting" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 5.8c-.9-1-1.4-2.3-1.4-3.8h-3v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 0 0-.8-.1 5.6 5.6 0 1 0 5.6 5.6V8.7a7.2 7.2 0 0 0 4.2 1.3V7a4.3 4.3 0 0 1-2.8-1.2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All products</a></li>
+          <li><a href="shop.html">Figurines</a></li>
+          <li><a href="shop.html">Wood Snowflake Clay Painting</a></li>
+          <li><a href="workshop.html">Pouring Art Workshop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit &amp; Book</h4>
+        <ul>
+          <li><a href="party-packages.html">Book a Party</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="contact.html">Store Location</a></li>
+          <li><a href="contact.html#form">Contact Form</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li>199 Boylston St</li>
+          <li>Chestnut Hill, MA 02467</li>
+          <li><a href="tel:+17814170358">781-417-0358</a></li>
+          <li><a href="mailto:mio.painting.pyz@gmail.com">mio.painting.pyz@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mio Painting · Play • Create • Imagine</span>
+      <span>Made with soft creativity 🌷</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  var t=document.getElementById('menuToggle'), n=document.getElementById('navlinks');
+  t.addEventListener('click',function(){ n.classList.toggle('open'); });
+  n.addEventListener('click',function(e){ if(e.target.tagName==='A') n.classList.remove('open'); });
+  var toastTimer;
+  function showToast(msg){var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove('show');},2600);}
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prog=document.createElement('div'); prog.id='progress'; document.body.appendChild(prog);
+  var toTop=document.createElement('button'); toTop.id='toTop'; toTop.setAttribute('aria-label','Back to top'); toTop.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>'; document.body.appendChild(toTop);
+  toTop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
+  var header=document.querySelector('header.site');
+  function onScroll(){var st=window.pageYOffset||document.documentElement.scrollTop; if(header) header.classList.toggle('scrolled',st>10); var h=document.documentElement.scrollHeight-window.innerHeight; prog.style.width=(h>0?st/h*100:0)+'%'; toTop.classList.toggle('show',st>500);}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; el.classList.add('in'); el.addEventListener('animationend',function h(ev){ if(ev.target===el){ el.classList.remove('reveal','in'); el.style.animationDelay=''; el.removeEventListener('animationend',h);} }); io.unobserve(el);} });},{threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    var sels=['.sec-head','.about-media','.about-grid>div:last-child','.value','.card','.col-card','.pcard','.wcard','.step','.stepcard','.trust-grid>div','.meta-cards>div','.included','.prose','.hours','.party-box','.cta-box','.book-box','.map-card','.gallery-main','.masonry img','.panel'];
+    var seen=[]; sels.forEach(function(s){ document.querySelectorAll(s).forEach(function(el){ if(seen.indexOf(el)<0){seen.push(el); el.classList.add('reveal');} }); });
+    var groups=new Map(); seen.forEach(function(el){ var p=el.parentElement, a=groups.get(p)||[]; el.style.animationDelay=Math.min(a.length*60,340)+'ms'; a.push(el); groups.set(p,a); io.observe(el); });
+  }
+  if(!reduce && window.matchMedia('(pointer:fine)').matches){
+    var blobs=document.querySelectorAll('.hero .blob'); if(blobs.length){ window.addEventListener('mousemove',function(e){ var x=e.clientX/window.innerWidth-.5, y=e.clientY/window.innerHeight-.5; blobs.forEach(function(b,i){ var d=(i+1)*16; b.style.transform='translate('+(x*d).toFixed(1)+'px,'+(y*d).toFixed(1)+'px)'; }); }); }
+  }
+  var imgs=document.querySelectorAll('.masonry img');
+  if(imgs.length){ var lb=document.createElement('div'); lb.id='lightbox'; lb.innerHTML='<button class="close" aria-label="Close">×</button><img alt="Artwork">'; document.body.appendChild(lb); var lbImg=lb.querySelector('img');
+    function closeLb(){lb.classList.remove('show'); document.body.style.overflow='';}
+    imgs.forEach(function(im){ im.addEventListener('click',function(){ lbImg.src=im.currentSrc||im.src; lb.classList.add('show'); document.body.style.overflow='hidden'; }); });
+    lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('close')) closeLb(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLb(); });
+  }
+  var chips=document.querySelectorAll('.chip');
+  if(chips.length && !reduce){ chips.forEach(function(c){ c.addEventListener('click',function(){ requestAnimationFrame(function(){ var i=0; document.querySelectorAll('#grid .card').forEach(function(card){ if(card.style.display!=='none'){ card.classList.remove('pop'); void card.offsetWidth; card.style.animationDelay=Math.min(i*28,170)+'ms'; card.classList.add('pop'); i++; } }); }); }); }); }
+})();
+</script>
+</body>
+</html>

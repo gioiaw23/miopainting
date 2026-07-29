@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.className+=' js';</script>
+<title>Party Packages · Mio Painting, Book a Birthday Party</title>
+<meta name="description" content="Book a birthday party at Mio Painting in Chestnut Hill, MA. Choose from 12 creative party themes, Figure Coloring, Slime, Decoden, Pouring Art, Miniature Food and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF9F4; --ivory:#FFFDF9; --oatmeal:#F5F1EB; --beige:#EDE4DA;
+    --blush:#F6D6D8; --peach:#F9DCC4; --butter:#F7E7A8; --sage:#CFE3D2;
+    --mint:#D8EFE5; --powder:#D8E8F6; --lavender:#E6DDF5; --lilac:#D7CCE8;
+    --accent:#8FBF9F; --accent-soft:#CFE3D2;
+    --charcoal:#4B4B4B; --warmgray:#6F6B66; --taupe:#8B837A;
+    --radius:26px; --radius-sm:16px;
+    --shadow:0 18px 40px -22px rgba(120,105,90,.45);
+    --shadow-soft:0 10px 30px -18px rgba(120,105,90,.4);
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--cream); color:var(--charcoal); font-family:'Inter','Nunito',sans-serif; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Nunito','DM Sans',sans-serif; color:var(--charcoal); line-height:1.15; margin:0 0 .4em;}
+  h1{font-size:clamp(2.4rem,5.5vw,3.6rem); font-weight:800; letter-spacing:-.5px;}
+  h2{font-size:clamp(1.7rem,3.2vw,2.4rem); font-weight:800; letter-spacing:-.4px;}
+  h3{font-size:1.25rem; font-weight:700;}
+  a{color:inherit; text-decoration:none;}
+  p{margin:0 0 1rem;}
+  .script{font-family:'Caveat',cursive; color:var(--accent); font-weight:700;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  section{position:relative;}
+  .btn{display:inline-flex; align-items:center; gap:.5rem; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700; font-size:1rem; padding:.85rem 1.7rem; border-radius:999px; border:none; transition:.25s ease;}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:var(--shadow-soft);}
+  .btn-primary:hover{background:#7aad8c; transform:translateY(-2px);}
+  .btn-ghost{background:#fff; color:var(--charcoal); box-shadow:var(--shadow-soft);}
+  .btn-ghost:hover{transform:translateY(-2px); background:var(--ivory);}
+  .btn-outline{background:transparent; color:var(--accent); border:2px solid var(--accent);}
+  .btn-outline:hover{background:var(--accent); color:#fff;}
+  .announce{background:var(--sage); color:#3d5a48; text-align:center; font-size:.9rem; font-weight:600; padding:.55rem 1rem; letter-spacing:.2px;}
+  header.site{position:sticky; top:0; z-index:60; background:rgba(255,253,249,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--beige);}
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:14px 24px; max-width:var(--maxw); margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:.7rem;}
+  .brand img{height:52px; width:auto; border-radius:12px;}
+  .brand .name{font-family:'Nunito'; font-weight:800; font-size:1.25rem; letter-spacing:-.3px;}
+  .navlinks{display:flex; align-items:center; gap:1.6rem; list-style:none; margin:0; padding:0;}
+  .navlinks a{font-weight:600; font-size:.98rem; color:var(--warmgray); position:relative; padding:.2rem 0;}
+  .navlinks a::after{content:""; position:absolute; left:0; bottom:-4px; height:2px; width:0; background:var(--accent); border-radius:2px; transition:.25s;}
+  .navlinks a:hover{color:var(--charcoal);}
+  .navlinks a:hover::after{width:100%;}
+  .navlinks a.active{color:var(--charcoal);}
+  .navlinks a.active::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:.9rem;}
+  .icon-link{color:var(--warmgray); display:flex; align-items:center; gap:.3rem; font-weight:600; font-size:.92rem; cursor:pointer; background:none; border:none; font-family:inherit;}
+  .icon-link:hover{color:var(--accent);}
+  .menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-toggle span{display:block; width:24px; height:2.4px; background:var(--charcoal); margin:5px 0; border-radius:2px; transition:.3s;}
+  .blob{position:absolute; border-radius:50%; filter:blur(6px); opacity:.5; z-index:0; pointer-events:none;}
+  .page-hero{padding:56px 0 26px; text-align:center; position:relative; overflow:hidden;}
+  .page-hero .kicker{font-family:'Caveat'; font-size:1.6rem; color:var(--accent); font-weight:700;}
+  .page-hero p{color:var(--warmgray); max-width:56ch; margin:0 auto;}
+  /* how to book strip */
+  .steps{padding:20px 0 20px;}
+  .steps-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .stepcard{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow-soft); padding:24px 24px; display:flex; gap:14px; align-items:flex-start;}
+  .stepcard .n{width:40px; height:40px; flex:none; border-radius:50%; background:var(--accent); color:#fff; font-family:'Nunito'; font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .stepcard b{font-family:'Nunito'; display:block;}
+  .stepcard small{color:var(--taupe);}
+  /* party grid */
+  .parties{padding:40px 0 70px;}
+  .pgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .pcard{background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-soft); transition:.28s; display:flex; flex-direction:column;}
+  .pcard:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .pcard .thumb{aspect-ratio:4/3; overflow:hidden; background:var(--oatmeal);}
+  .pcard .thumb img{width:100%; height:100%; object-fit:cover; transition:.4s;}
+  .pcard:hover .thumb img{transform:scale(1.06);}
+  .pcard .body{padding:22px 24px 26px; display:flex; flex-direction:column; gap:.55rem; flex:1;}
+  .pcard h3{margin:0;}
+  .pcard p{color:var(--warmgray); font-size:.95rem; margin:0;}
+  .pcard .note{font-style:italic; color:var(--accent); font-weight:600; font-size:.9rem;}
+  .pcard .btn{margin-top:auto; justify-content:center;}
+  /* CTA band */
+  .cta{padding:0 0 90px;}
+  .cta-box{background:linear-gradient(135deg,var(--peach),var(--blush)); border-radius:40px; padding:58px 44px; text-align:center; position:relative; overflow:hidden;}
+  .cta-box .inner{position:relative; z-index:2; max-width:640px; margin:0 auto;}
+  .cta-box p{color:#6b5a52;}
+  .cta-blob{position:absolute; border-radius:50%; opacity:.5;}
+  footer.site{background:var(--oatmeal); padding:64px 0 28px; color:var(--warmgray);}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px;}
+  footer h4{font-family:'Nunito'; color:var(--charcoal); font-size:1rem; margin-bottom:1rem;}
+  footer ul{list-style:none; margin:0; padding:0; display:grid; gap:.55rem;}
+  footer a:hover{color:var(--accent);}
+  .foot-brand img{height:56px; border-radius:12px; margin-bottom:.8rem;}
+  .socials{display:flex; gap:.7rem; margin-top:1rem;}
+  .socials a{width:40px; height:40px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-soft); transition:.25s;}
+  .socials a:hover{transform:translateY(-3px); background:var(--sage);}
+  .socials svg{width:19px; height:19px; fill:var(--charcoal);}
+  .foot-bottom{border-top:1px solid var(--beige); margin-top:40px; padding-top:22px; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.85rem;}
+  @media(max-width:980px){
+    .pgrid,.steps-grid{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .navlinks,.icon-link.hide-m{display:none;}
+    .menu-toggle{display:block;}
+    .navlinks.open{display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; background:var(--ivory); padding:20px 24px; gap:1rem; border-bottom:1px solid var(--beige);}
+  }
+  @media(max-width:620px){ .pgrid,.steps-grid,.foot-grid{grid-template-columns:1fr;} .cta-box{padding:44px 24px;} }
+
+  /* ===== Motion & interaction layer ===== */
+  :root{--ease-out:cubic-bezier(.16,1,.3,1);}
+  html.js .reveal{opacity:0;}
+  html.js .reveal.in{animation:riseIn .75s var(--ease-out) both;}
+  @media (prefers-reduced-motion: no-preference){
+    .hero .eyebrow,.hero h1,.hero p.lead,.hero .hero-cta,.hero .hero-badges,
+    .page-hero .kicker,.page-hero h1,.page-hero p,
+    .phero .pinfo>*,.phero .gallery-main,.phero .thumbs{animation:riseIn .8s var(--ease-out) both;}
+    .hero .eyebrow{animation-delay:.04s}.hero h1{animation-delay:.12s}.hero p.lead{animation-delay:.22s}.hero .hero-cta{animation-delay:.3s}.hero .hero-badges{animation-delay:.38s}
+    .page-hero .kicker{animation-delay:.04s}.page-hero h1{animation-delay:.12s}.page-hero p{animation-delay:.2s}
+    .hero-media{animation:popIn .9s var(--ease-out) both; animation-delay:.16s}
+    .blob{animation:float 18s ease-in-out infinite;}
+    .blob:nth-of-type(2){animation-duration:22s; animation-direction:reverse;}
+  }
+  @keyframes riseIn{from{opacity:0; transform:translateY(24px)}to{opacity:1; transform:none}}
+  @keyframes popIn{from{opacity:0; transform:scale(.93) rotate(-2deg)}to{opacity:1; transform:none}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important;}
+    html.js .reveal{opacity:1!important;}
+  }
+  header.site{transition:background .3s, box-shadow .3s;}
+  header.site .nav{transition:padding .3s var(--ease-out);}
+  header.site .brand img{transition:height .3s var(--ease-out);}
+  header.site.scrolled{background:rgba(255,253,249,.95); box-shadow:0 10px 30px -20px rgba(120,105,90,.6);}
+  header.site.scrolled .nav{padding-top:9px; padding-bottom:9px;}
+  header.site.scrolled .brand img{height:44px;}
+  .btn{will-change:transform;}
+  .btn:active{transform:scale(.96);}
+  .btn-primary:active,.btn-ghost:active,.btn-outline:active{transform:translateY(0) scale(.96);}
+  a:focus-visible,button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:12px;}
+  .col-card::after{content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(60,50,45,.28),transparent 55%); opacity:0; transition:opacity .35s;}
+  .col-card:hover::after{opacity:1;}
+  .col-card .label{transform:translateY(6px); transition:transform .35s var(--ease-out);}
+  .col-card:hover .label{transform:translateY(0);}
+  .masonry img{cursor:zoom-in; transition:transform .5s var(--ease-out), box-shadow .35s, filter .35s;}
+  .masonry img:hover{transform:translateY(-6px) scale(1.02); box-shadow:var(--shadow); filter:saturate(1.06);}
+  .navlinks.open{animation:menuDrop .3s var(--ease-out) both;}
+  @keyframes menuDrop{from{opacity:0; transform:translateY(-10px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: no-preference){.pop{animation:popCard .45s var(--ease-out) both;}}
+  @keyframes popCard{from{opacity:.35; transform:scale(.95)}to{opacity:1; transform:none}}
+  #progress{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--accent),var(--blush)); z-index:100;}
+  #toTop{position:fixed; right:22px; bottom:22px; width:48px; height:48px; border-radius:50%; border:none; background:var(--accent); box-shadow:var(--shadow); cursor:pointer; display:grid; place-items:center; opacity:0; transform:translateY(16px) scale(.9); pointer-events:none; transition:.3s var(--ease-out); z-index:120;}
+  #toTop.show{opacity:1; transform:none; pointer-events:auto;}
+  #toTop:hover{background:#7aad8c; transform:translateY(-3px);}
+  #toTop svg{width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;}
+  #lightbox{position:fixed; inset:0; background:rgba(45,38,34,.82); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .3s; z-index:300;}
+  #lightbox.show{opacity:1; pointer-events:auto;}
+  #lightbox img{max-width:92vw; max-height:88vh; border-radius:18px; box-shadow:0 30px 80px -20px rgba(0,0,0,.6); transform:scale(.94); transition:transform .35s var(--ease-out);}
+  #lightbox.show img{transform:none;}
+  #lightbox .close{position:absolute; top:18px; right:22px; width:44px; height:44px; border-radius:50%; border:none; background:rgba(255,255,255,.92); font-size:1.5rem; line-height:1; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="announce">✨ Free shipping on all orders over $49 · Walk-ins welcome in Chestnut Hill, MA</div>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img src="https://miopainting.com/cdn/shop/files/Mio_painting_sign.jpg" alt="Mio Painting">
+      <span class="name">Mio Painting</span>
+    </a>
+    <nav>
+      <ul class="navlinks" id="navlinks">
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="party-packages.html" class="active">Book a Party</a></li>
+        <li><a href="workshop.html">Workshop</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-link hide-m" href="https://miopainting.com/account/login">Log in</a>
+      <button class="icon-link" onclick="showToast('Your cart is empty, start creating! 🎨')" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L22 6H6"/></svg>
+        Cart
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="blob" style="background:var(--butter); width:220px; height:220px; top:-30px; left:-30px;"></div>
+  <div class="blob" style="background:var(--lavender); width:180px; height:180px; top:0; right:5%;"></div>
+  <div class="wrap" style="position:relative; z-index:2;">
+    <span class="kicker">little moments, made by hand</span>
+    <h1>Party packages</h1>
+    <p>Celebrate at Mio! Pick one of our twelve creative party themes and we'll set up everything, materials, guidance, and plenty of hands-on fun. Perfect for kids and grown-ups alike.</p>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap steps-grid">
+    <div class="stepcard"><div class="n">1</div><div><b>Pick a theme</b><small>Browse the packages below and choose your favorite.</small></div></div>
+    <div class="stepcard"><div class="n">2</div><div><b>Reserve your date</b><small>Place a deposit to hold your party time.</small></div></div>
+    <div class="stepcard"><div class="n">3</div><div><b>Come celebrate</b><small>Show up and make, we handle the rest.</small></div></div>
+  </div>
+</section>
+
+<section class="parties">
+  <div class="wrap">
+    <div class="pgrid">
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/iii.jpg" alt="Small Group Party"></div>
+        <div class="body">
+          <h3>Small Group Party</h3>
+          <p class="note">Available in summer break only! A party for a small group.</p>
+          <p>Tired of the crowd but still craving a good time? We're launching a more intimate version of our regular parties, same energy, just fewer people!</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/small-group-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/4_b851c61f-7c4c-499f-a54f-66b3c563de39.jpg" alt="Figure Coloring Party"></div>
+        <div class="body">
+          <h3>Figure Coloring Party</h3>
+          <p>Kids get to unleash their creativity by painting their favorite characters! With a variety of figures to choose from, each child can personalize their character with vibrant colors and unique designs. This hands-on activity is fun for all ages, sparking imagination and creating lasting memories.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/painting-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/image6_1.jpg" alt="Slime Party"></div>
+        <div class="body">
+          <h3>Slime Party</h3>
+          <p>Get ready for squishy, stretchy, colorful fun! Our Slime Party is the perfect hands-on experience for kids to create, mix, and play with their very own slime. Safe, supervised, and totally mess-friendly, let the creativity ooze!</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/slime-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/3879576a24cb8bb34b4377d5156c352b_69ef2219-45af-45c2-b5f9-46684b03ec88.jpg" alt="Miniature Food Party"></div>
+        <div class="body">
+          <h3>Miniature Food Party</h3>
+          <p>Guests will design and create their very own tiny "meals" using an adorable selection of food charms. From miniature burgers and pizzas to cupcakes and ice cream, kids can mix and match charms to craft their own unique creations.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/miniature-food-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/WeixinImage_20241111172949.png" alt="Little Mason Party"></div>
+        <div class="body">
+          <h3>Little Mason Party</h3>
+          <p>A creative twist on classic crafts, where the Little Mason party lets kids build houses using miniature real bricks and decorations. Each child's creation is a unique take-home treasure.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/little-mason-party" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/WeixinImage_20241111180140.jpg" alt="Mini Landscape Party"></div>
+        <div class="body">
+          <h3>Mini Landscape Party</h3>
+          <p>Bring the beauty of nature indoors with our Mini Landscape party! Kids will create their own miniature worlds using tiny plants, rocks, and decorative items, learning to craft small, serene scenes that are perfect for display at home. An enchanting activity for nature-loving kids!</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/mini-landscape-party" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/O1CN01CyyLON29Ygz1JMnlw__2214328138080-0-cib.jpg" alt="Pompom Art Party"></div>
+        <div class="body">
+          <h3>Pompom Art Party</h3>
+          <p>A playful, hands-on activity perfect for kids who love color and texture! This party theme lets kids craft their own unique pompom designs, turning fluffy puffs into fun shapes, creatures, or accessories. It's a delightfully simple and fun way to celebrate creativity!</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/pom-art-party" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/84.jpg" alt="Pouring Art Party"></div>
+        <div class="body">
+          <h3>Pouring Art Party</h3>
+          <p>Dive into the mesmerizing world of pouring art! Kids will love watching colors blend and swirl as they pour paint onto Bear&amp; canvases, creating stunning abstract designs. It's an exciting, mess-free experience that lets each child take home their very own one-of-a-kind masterpiece.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/pouring-art-party" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/image0_11_68c2433e-b7d1-4119-96e1-67c28bd37baa.jpg" alt="Decoden Art Party"></div>
+        <div class="body">
+          <h3>Decoden Art Party</h3>
+          <p>Decoden, short for "Decoration" + "Den" (meaning room), is all about adorning your everyday items with over-the-top, whimsical designs. At this party, you'll get to decorate everything from phone cases, mirrors, and jewelry boxes to hair clips, wallets, and more.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/decoden-art-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/image1_11.jpg" alt="Jewelry Designer Party"></div>
+        <div class="body">
+          <h3>Jewelry Designer Party</h3>
+          <p>Let your child's creativity shine at our Jewelry Designer Party, a hands-on crafting experience where young designers create their own unique bracelets, necklaces, and accessories using vibrant beads and playful charms.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/jewelry-beads-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/image2_7.jpg" alt="Message Bottle Party"></div>
+        <div class="body">
+          <h3>Message Bottle Party</h3>
+          <p>At our Message Bottle Party, kids fill their own little bottles with colorful bubbles, sparkles, and special messages to create something truly cute and beautiful. It's a hands-on, heartwarming activity that sparks imagination and gives each child a keepsake they'll treasure.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/message-bottle-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb"><img src="https://miopainting.com/cdn/shop/files/image2_4.jpg" alt="Personalized Party"></div>
+        <div class="body">
+          <h3>Personalized Party</h3>
+          <p>Each child can choose one exciting project from any of our fun selection, including Color Figuring, Mini Landscapes, Pom Pom Art, Little Mason Creations, Decoden Art, Styling Pegboards, and more! Let their creativity flow with a personalized crafting experience, all hosted at our store.</p>
+          <a class="btn btn-outline" href="https://miopainting.com/products/personalized-party-deposit" target="_blank" rel="noopener">More Details</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="cta-blob" style="background:var(--butter); width:200px; height:200px; top:-50px; right:-30px;"></div>
+      <div class="cta-blob" style="background:var(--mint); width:150px; height:150px; bottom:-40px; left:8%;"></div>
+      <div class="inner">
+        <span class="script" style="font-size:1.7rem;">have a question first?</span>
+        <h2>Let's plan your party</h2>
+        <p>Not sure which theme is the perfect fit, or want to host something of your own? Send us a note and we'll help you plan the sweetest little celebration.</p>
+        <div style="display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; margin-top:.6rem;">
+          <a class="btn btn-primary" href="contact.html#form">Contact us</a>
+          <a class="btn btn-ghost" href="tel:+17814170358">Call 781-417-0358</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="https://miopainting.com/cdn/shop/files/Mio_painting_sign.jpg" alt="Mio Painting">
+        <p style="max-width:34ch;">A cozy walk-in DIY art studio in Chestnut Hill, MA. Play, create, imagine, and take home a little handmade happiness.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=100087846775140" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="https://www.instagram.com/miopaintingstore" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.5.4 1.1.4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.5.2-1.1.4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4a3.7 3.7 0 0 1-1.4-.9 3.7 3.7 0 0 1-.9-1.4c-.2-.5-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.5-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1a3.5 3.5 0 0 0-.8-1.3 3.5 3.5 0 0 0-1.3-.8c-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.2a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a>
+          <a href="https://www.tiktok.com/@miopinting" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 5.8c-.9-1-1.4-2.3-1.4-3.8h-3v13.1a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 0 0-.8-.1 5.6 5.6 0 1 0 5.6 5.6V8.7a7.2 7.2 0 0 0 4.2 1.3V7a4.3 4.3 0 0 1-2.8-1.2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All products</a></li>
+          <li><a href="shop.html">Figurines</a></li>
+          <li><a href="shop.html">Wood Snowflake Clay Painting</a></li>
+          <li><a href="workshop.html">Pouring Art Workshop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit &amp; Book</h4>
+        <ul>
+          <li><a href="party-packages.html">Book a Party</a></li>
+          <li><a href="workshop.html">Workshop</a></li>
+          <li><a href="contact.html">Store Location</a></li>
+          <li><a href="contact.html#form">Contact Form</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit us</h4>
+        <ul>
+          <li>199 Boylston St</li>
+          <li>Chestnut Hill, MA 02467</li>
+          <li><a href="tel:+17814170358">781-417-0358</a></li>
+          <li><a href="mailto:mio.painting.pyz@gmail.com">mio.painting.pyz@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mio Painting · Play • Create • Imagine</span>
+      <span>Made with soft creativity 🌷</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  var t=document.getElementById('menuToggle'), n=document.getElementById('navlinks');
+  t.addEventListener('click',function(){ n.classList.toggle('open'); });
+  n.addEventListener('click',function(e){ if(e.target.tagName==='A') n.classList.remove('open'); });
+  var toastTimer;
+  function showToast(msg){var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove('show');},2600);}
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prog=document.createElement('div'); prog.id='progress'; document.body.appendChild(prog);
+  var toTop=document.createElement('button'); toTop.id='toTop'; toTop.setAttribute('aria-label','Back to top'); toTop.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>'; document.body.appendChild(toTop);
+  toTop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
+  var header=document.querySelector('header.site');
+  function onScroll(){var st=window.pageYOffset||document.documentElement.scrollTop; if(header) header.classList.toggle('scrolled',st>10); var h=document.documentElement.scrollHeight-window.innerHeight; prog.style.width=(h>0?st/h*100:0)+'%'; toTop.classList.toggle('show',st>500);}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; el.classList.add('in'); el.addEventListener('animationend',function h(ev){ if(ev.target===el){ el.classList.remove('reveal','in'); el.style.animationDelay=''; el.removeEventListener('animationend',h);} }); io.unobserve(el);} });},{threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    var sels=['.sec-head','.about-media','.about-grid>div:last-child','.value','.card','.col-card','.pcard','.wcard','.step','.stepcard','.trust-grid>div','.meta-cards>div','.included','.prose','.hours','.party-box','.cta-box','.book-box','.map-card','.gallery-main','.masonry img','.panel'];
+    var seen=[]; sels.forEach(function(s){ document.querySelectorAll(s).forEach(function(el){ if(seen.indexOf(el)<0){seen.push(el); el.classList.add('reveal');} }); });
+    var groups=new Map(); seen.forEach(function(el){ var p=el.parentElement, a=groups.get(p)||[]; el.style.animationDelay=Math.min(a.length*60,340)+'ms'; a.push(el); groups.set(p,a); io.observe(el); });
+  }
+  if(!reduce && window.matchMedia('(pointer:fine)').matches){
+    var blobs=document.querySelectorAll('.hero .blob'); if(blobs.length){ window.addEventListener('mousemove',function(e){ var x=e.clientX/window.innerWidth-.5, y=e.clientY/window.innerHeight-.5; blobs.forEach(function(b,i){ var d=(i+1)*16; b.style.transform='translate('+(x*d).toFixed(1)+'px,'+(y*d).toFixed(1)+'px)'; }); }); }
+  }
+  var imgs=document.querySelectorAll('.masonry img');
+  if(imgs.length){ var lb=document.createElement('div'); lb.id='lightbox'; lb.innerHTML='<button class="close" aria-label="Close">×</button><img alt="Artwork">'; document.body.appendChild(lb); var lbImg=lb.querySelector('img');
+    function closeLb(){lb.classList.remove('show'); document.body.style.overflow='';}
+    imgs.forEach(function(im){ im.addEventListener('click',function(){ lbImg.src=im.currentSrc||im.src; lb.classList.add('show'); document.body.style.overflow='hidden'; }); });
+    lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('close')) closeLb(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLb(); });
+  }
+  var chips=document.querySelectorAll('.chip');
+  if(chips.length && !reduce){ chips.forEach(function(c){ c.addEventListener('click',function(){ requestAnimationFrame(function(){ var i=0; document.querySelectorAll('#grid .card').forEach(function(card){ if(card.style.display!=='none'){ card.classList.remove('pop'); void card.offsetWidth; card.style.animationDelay=Math.min(i*28,170)+'ms'; card.classList.add('pop'); i++; } }); }); }); }); }
+})();
+</script>
+</body>
+</html>
